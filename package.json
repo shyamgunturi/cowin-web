@@ -1,0 +1,8 @@
+{
+  "name": "dose-atlas",
+  "version": "2.0.0",
+  "description": "Global COVID-19 vaccination explorer built on Our World in Data's final dataset",
+  "type": "module",
+  "scripts": { "test": "node --test tests/*.mjs", "build:data": "python3 scripts/build_data.py" },
+  "license": "MIT"
+}

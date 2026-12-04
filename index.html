@@ -1,166 +1,73 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport">
-    <title>Shyam's Cowin Anti Dose</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dose Atlas: explore how COVID-19 vaccination spread across 200+ countries from 2020 to 2024, using Our World in Data's final dataset.">
+  <title>Dose Atlas · Global COVID-19 vaccination explorer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💉</text></svg>">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body bgcolor="#84C1D9" align="center" >
+<body>
+  <header class="top">
+    <div class="logo"><span class="dot"></span>DOSE<b>ATLAS</b></div>
+    <p class="src">Data: <a id="src-link" target="_blank" rel="noopener">Our World in Data</a> · <span id="range"></span></p>
+  </header>
 
-    <header>
-        <h1><font color="#121481">Welcome to Shyam's Cowin Anti-Dose</font></h1>
-    </header>
-<hr/> 
-    
-        <table align="center" border="1" width="90%">
-            <tr><td><a href="file:///C:/Users/shyam/OneDrive/Documents/shyam%20cowin.html"><font color="#121481">Home</font></td>
-            <td><a href="file:///C:/Users/shyam/OneDrive/Documents/shyam%20cowin.html"><font color="#121481">Vaccination Centers</font></a></td>
-            <td><a href="file:///C:/Users/shyam/OneDrive/Documents/shyam%20cowin.html"><font color="#121481">Register/Login</font></a></td>
-            <td><a href="file:///C:/Users/shyam/OneDrive/Documents/shyam%20cowin.html"><font color="#121481">FAQs</font></a></td>
-             <td><a href="file:///C:/Users/shyam/OneDrive/Documents/shyam%20cowin.html"><font color="#121481">Contact Us</font></a></td></tr>
-        </table>
-    <hr/>
-<marquee><b><font color="#121481">Let us protect our india together by wearing mask and sanitizing our hands :)</font></b></marquee>
-<hr/>
-        <section>
-<h1><font color="#121481">About our Founder</font></h1>
-<br/>
-<img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcT-4YbvE-R4dDvsyWHMCfRCfq1lA1PMs6kPweGsPGkPtgebbR0h">
-<br/>
-<p><b>"Gunturi Shyam, the visionary founder of CoWIN Anti Dose, has revolutionized the healthcare landscape with his relentless dedication and innovative spirit. His visionary leadership and unwavering commitment to public health have propelled CoWIN Anti Dose to the forefront of the fight against COVID-19. Under his guidance, CoWIN Anti Dose has become a beacon of hope, providing a seamless platform for citizens to register for vaccination and access life-saving doses. Shyam's tireless efforts and strategic vision have not only saved countless lives but have also set a new standard for healthcare technology. His passion for making a positive impact on society has inspired millions and continues to drive the mission of CoWIN Anti Dose towards a healthier and safer future for all."</b></p>
-<hr/>
-            <h2>About CoWIN</h2>
-            <p>CoWIN is a platform developed by the Government of India for citizens to register for COVID-19 vaccination and schedule appointments at the nearest vaccination centers.</p>
-        </section>
+  <main>
+    <section class="hero">
+      <h1>How the world got vaccinated.</h1>
+      <p class="lead">Track how COVID-19 vaccination spread across <span id="n-countries"></span> countries and territories, week by week. Every figure comes from Our World in Data's final dataset.</p>
+      <div class="kpis" id="kpis"></div>
+    </section>
 
-        <section>
-        <img src="https://play-lh.googleusercontent.com/prOx2TrtglSg5FRt08meDUxezPFkrIibGjRbXyGN6gdaNpNGLVqnjpF5o5gnitpF=w240-h480-rw">
-<hr/>
-            <h2>Proud to be an Indian</h2>
-            <img src="https://www.demo.co-vin.in/assets/images/independance.svg">
-        </section>
-<hr/>
-<h1> Vaccination For Children</h1><br/>
-<p>Children Vaccination
-Covovax vaccine is now available for Children of the age group 12+ yrs in Private Vaccination Center. The time span between first and second dose of Covovax is 21 days. Children can be administered with the second dose of Covovax within a month.
+    <section class="scrub card" aria-label="Time">
+      <button id="play" class="play" aria-label="Play timeline">▶</button>
+      <input id="time" type="range" min="0" step="1" aria-label="Date">
+      <output id="time-label" class="time-label"></output>
+    </section>
 
-Children of the age group 12-14 yrs are now eligible for the Corbevax vaccine in Government Vaccination Center and in Private Vaccination Center 12+ yrs. The period between a first and second dose of Corbevax is 28 days.
+    <section class="grid2">
+      <div class="card chart-card">
+        <div class="card-head">
+          <h2>Compare</h2>
+          <select id="metric" aria-label="Metric"></select>
+        </div>
+        <div id="chips" class="chips"></div>
+        <div class="add-row">
+          <input id="add" list="loc-list" placeholder="Add a country or group…" autocomplete="off">
+          <datalist id="loc-list"></datalist>
+        </div>
+        <div class="chart-wrap"><svg id="chart" role="img" aria-label="Line chart"></svg><div id="tip" class="tip" hidden></div></div>
+        <p class="note" id="chart-note"></p>
+      </div>
 
-Covaxin is available for Children of the age group of 15+ yrs in both Government and Private Vaccination Center. Children must be completed 4 to 6 weeks after administration of the first dose of Covaxin to take the second dose of Covaxin. Both online and walk-in are available.</p> 
+      <div class="card">
+        <div class="card-head">
+          <h2>The vaccine gap</h2>
+        </div>
+        <div id="gap"></div>
+        <div class="card-head" style="margin-top:22px"><h3>By income group</h3></div>
+        <div id="income-bars" class="bars"></div>
+      </div>
+    </section>
 
-<img src="https://www.demo.co-vin.in/assets/images/Children_Vaccination.svg">
-<br/>
-<br/>
-<hr/>
-<p><b>What's New On shyam's Co-WIN Anti-Dose ?</b><br/>
-<br/>
-<br/>
+    <section class="card">
+      <div class="card-head wrap">
+        <h2>Ranking <small id="rank-date"></small></h2>
+        <div class="controls">
+          <select id="kind" aria-label="Group"><option value="country">Countries</option><option value="continent">Continents</option><option value="income">Income groups</option></select>
+          <select id="order" aria-label="Order"><option value="desc">Highest first</option><option value="asc">Lowest first</option></select>
+          <input id="q" type="search" placeholder="Search…" aria-label="Search ranking">
+        </div>
+      </div>
+      <ol id="ranking" class="ranking"></ol>
+      <button id="more" class="ghost">Show all</button>
+      <p class="note">Some values pass 100% because doses given to non-residents are counted, or population estimates are out of date. Countries stopped reporting at different times, so each row shows its most recent figure up to the selected date, with the report date when it is older.</p>
+    </section>
+  </main>
 
-New feature to report side effects after covid-19 vaccination.<br/>
-
-Early administration of a precaution dose of covid-19 vaccine prior to the prescribed time interval to the persons intending to undertake international travel.<br/>
-
-Covovax vaccine for Children<br/>
-
-
-Precaution dose is now available for 18+ age group at both Government and Private Vaccination Center<br/>
-
-
-The new feature “Vaccination Date Correction” is added to Co-WIN.<br/>
-<br/>
-<br/>
-<br/>
-<b>Introducing new vaccine Corbevax for Children</b>
-<br/>
-<br/>
-
-Now you can book an appointment for ZyCoV-D vaccine<br/>
-
-HCW/FLW and Citizens in 60+ age group can now avail Precaution Dose<br/>
-
-
-
-Vaccine available for age group 15-18 yrs<br/>
-
-
-New feature to Share Your Vaccination Status on different social media platforms
-<br/>
-
-You can download your vaccination certificate for International Travel.<br/>
-
-
-Citizens can link their passports to Co-WIN issued certificate by raising an issue in their accounts<br/>
-
-
-Introducing “Raise an Issue” to Co-WIN for all your vaccine certificate and account related issues<br/>
-
-Check your eligibility for Dose 2 by signing in on Co-WIN with your registered mobile number<br/>
-<br/>
-<br/>
-<br/>
-<img src="https://www.healthcareitnews.com/sites/hitn/files/indian-certificate.jpg"><br/>
-<br/>
-<br/>
-
-<hr/>
-
-<p><b>India Is Running The World’s Largest Vaccination Drive</b></p>
-
-<img src ="https://www.livelaw.in/h-upload/2021/05/31/750x450_394235-co-win.jpg">
-<p>The Supreme Court has flagged the digital divide afflicting the accessibility to the CoWIN portal in its latest order in the Suo Moto COVID case [In Re Essential Distribution of Essential Supplies and Services During Pandemic], stating that it could have serious implications on right to equality and right to health."A vaccination policy exclusively relying on a digital portal.</p>
-<hr/>
-<p><b>VACCINATION SERVICES</b>
-Register Members
-Search Vaccination Centers
-Book Vaccination Slots
-Manage Appointment.
-<br/>
-<b>Download Certificate</b>
-PLATFORMS
-Co-WIN International
-Vaccinator
-<br/>
-<b>Department Login</b>
-Verify Certificates
-Vaccination Statistics
-<br/>
-<b>RESOURCES</b>
-How To Get Vaccinated
-Dos and Don'ts
-<br/>
-<b>Overview</b>
-API Guidelines
-Open API's
-Grievance Guidelines
-<br/>
-<b>SUPPORT</b>Frequently Asked Questions
-Certificate Corrections
-<br/>
-<br/>
-<hr/>
-<p style="background-color:#7469B6;"><font color="white">
-<b>CONTACT US</b>
-<b>Helpline:</b> +91-11-23978046 (Toll Free - 1075 )
-
-<b>Technical Helpline:</b> 0120-4783222</font>
-</p>
-<br/>
-<hr/>
-<p style="background-color:#7469B6;"><font color="white">
-<b>CHILD</b>-
-1098
-<b>MENTAL HEALTH</b>-
-08046110007
-<b>SENIOR CITIZENS</b>-
-14567
-<b>NCW</b>-
-7827170170</font></p>
-
-
-    <footer style="background-color:#7469B6;">
-        <p><font color="white"> 2024 CoWIN. All rights reserved.</font></p>
-    </footer>
-
+  <footer class="foot">Built by <a href="https://github.com/shyamgunturi">Shyam Gunturi</a> · Data: Mathieu, E. et al., Our World in Data, COVID-19 vaccinations (CC BY 4.0), final update covers Dec 2020 – Aug 2024 · <a href="https://github.com/shyamgunturi/cowin-web">Source</a></footer>
+  <script type="module" src="src/app.js"></script>
 </body>
 </html>
-
